@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { Getly, GetlyError } from '../src/index.js';
 import { scriptedFetch, jsonResponse } from './helpers.js';
+import { SDK_VERSION } from '../src/http.js';
 
 const KEY = 'getly_sk_live_' + 'a'.repeat(64);
 
@@ -99,7 +100,7 @@ describe('idempotency', () => {
     const sent = calls[0].headers['idempotency-key'];
     expect(sent).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i);
     expect(calls[0].headers['authorization']).toBe(`Bearer ${KEY}`);
-    expect(calls[0].headers['x-getly-client']).toBe('@getly/sdk/0.4.0');
+    expect(calls[0].headers['x-getly-client']).toBe(`@getly/sdk/${SDK_VERSION}`);
   });
 
   it('honors a caller-provided idempotencyKey verbatim', async () => {
