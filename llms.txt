@@ -2087,6 +2087,10 @@ send country as an ISO 3166-1 alpha-2 code such as "DE" or "US"
 (400 validation_failed, param country, when it is missing and the
 account has none on file).
 
+Since 2026-12-06 description is required: 100 to 1000 characters
+(counted after trimming, one per Unicode code point). Shorter or
+missing returns 400 validation_failed, param description.
+
 Parameters:
 - `Idempotency-Key` (header) - Unique string (≤255 chars) making this POST safely retryable for 24h. Replays return the stored response with `Idempotency-Replayed:true`; a key still processing returns 409 idempotency_conflict - retry with the SAME key.
 
@@ -2096,7 +2100,7 @@ Request body example:
 {
   "name": "Maker Studio",
   "slug": "maker-studio",
-  "description": "Templates and tools for makers.",
+  "description": "Notion templates, Figma UI kits and small code tools for indie makers who want to ship their first product faster.",
   "country": "DE"
 }
 ```
@@ -2122,7 +2126,7 @@ Errors: `unauthorized`, `insufficient_scope`, `validation_failed`, `email_unveri
 
 operationId: `updateStore` · scope `write:store`
 
-Updatable - name (1-100 chars), description (≤5000), website (http/https URL), socialLinks (object).
+Updatable - name (1-100 chars), description (a new description must be 100 to 5000 characters; resending the current one unchanged is allowed), website (http/https URL), socialLinks (object).
 
 Request body example:
 

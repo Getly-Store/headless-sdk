@@ -705,7 +705,10 @@ export interface StoreCreateInput {
   name: string;
   /** Optional - auto-generated from the name when omitted. */
   slug?: string;
-  description?: string;
+  /** Required since 2026-12-06: 100-1000 characters (trimmed, counted per code point). */
+  description: string;
+  /** ISO 3166-1 alpha-2, e.g. "DE". Required when the account has no country on file. */
+  country?: string;
 }
 
 export interface StoreUpdateInput {

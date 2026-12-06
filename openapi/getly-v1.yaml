@@ -2861,6 +2861,10 @@ paths:
         send country as an ISO 3166-1 alpha-2 code such as "DE" or "US"
         (400 validation_failed, param country, when it is missing and the
         account has none on file).
+
+        Since 2026-12-06 description is required: 100 to 1000 characters
+        (counted after trimming, one per Unicode code point). Shorter or
+        missing returns 400 validation_failed, param description.
       parameters:
         - $ref: '#/components/parameters/IdempotencyKey'
       x-errors:
@@ -2877,7 +2881,7 @@ paths:
             example:
               name: Maker Studio
               slug: maker-studio
-              description: Templates and tools for makers.
+              description: Notion templates, Figma UI kits and small code tools for indie makers who want to ship their first product faster.
               country: DE
       responses:
         '201':
@@ -2918,7 +2922,7 @@ paths:
         - Store
       x-scope: write:store
       summary: Update your store profile
-      description: Updatable - name (1-100 chars), description (≤5000), website (http/https URL), socialLinks (object).
+      description: Updatable - name (1-100 chars), description (a new description must be 100 to 5000 characters; resending the current one unchanged is allowed), website (http/https URL), socialLinks (object).
       x-errors:
         - unauthorized
         - insufficient_scope
